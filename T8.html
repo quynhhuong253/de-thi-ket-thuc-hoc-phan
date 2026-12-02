@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng cửu chương</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      background-color: #f3f4f6;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      min-width: 240px;
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #1f2937;
+    }
+
+    #multiplication-table {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #2563eb;
+    }
+
+    .row {
+      border-bottom: 1px dashed #e5e7eb;
+      padding: 0.2rem 0;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Bảng cửu chương 7</h2>
+    <div id="multiplication-table"></div>
+  </div>
+
+  <script>
+    const number = 7;
+    const container = document.querySelector("#multiplication-table");
+    let htmlContent = "";
+
+    for (let i = 1; i <= 10; i++) {
+      htmlContent += `<div class="row">${number} × ${i} = <strong>${number * i}</strong></div>`;
+    }
+
+    container.innerHTML = htmlContent;
+  </script>
+</body>
+</html>

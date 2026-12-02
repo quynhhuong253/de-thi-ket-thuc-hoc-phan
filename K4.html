@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Phân Trang Danh Sách</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .pagination {
+      margin-top: 20px;
+    }
+
+    .pagination button {
+      margin: 0 4px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .pagination button.active {
+      background-color: #007bff;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Danh sách 50 mục</h2>
+
+  <ul id="list"></ul>
+
+  <div class="pagination" id="pagination"></div>
+
+  <script>
+    const items = Array.from(
+      { length: 50 },
+      (_, i) => `Mục ${i + 1}`
+    );
+
+    const itemsPerPage = 10;
+    const listElement = document.getElementById("list");
+    const paginationElement = document.getElementById("pagination");
+
+    function displayItems(page) {
+      listElement.innerHTML = "";
+
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+
+      const currentItems = items.slice(start, end);
+
+      currentItems.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listElement.appendChild(li);
+      });
+
+      updateActiveButton(page);
+    }
+
+    function createPaginationButtons() {
+      const totalPages = Math.ceil(items.length / itemsPerPage);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const button = document.createElement("button");
+        button.textContent = i;
+
+        button.addEventListener("click", () => {
+          displayItems(i);
+        });
+
+        paginationElement.appendChild(button);
+      }
+    }
+
+    function updateActiveButton(currentPage) {
+      const buttons = paginationElement.querySelectorAll("button");
+
+      buttons.forEach((btn, index) => {
+        btn.classList.toggle(
+          "active",
+          index + 1 === currentPage
+        );
+      });
+    }
+
+    createPaginationButtons();
+    displayItems(1);
+  </script>
+
+</body>
+</html>

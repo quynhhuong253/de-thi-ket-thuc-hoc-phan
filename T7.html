@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính tổng mảng</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      background-color: #f3f4f6;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .array-text {
+      font-size: 1.1rem;
+      color: #4b5563;
+      margin-bottom: 1rem;
+    }
+
+    #sum-result {
+      font-size: 1.75rem;
+      font-weight: bold;
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Tính tổng các phần tử trong mảng</h2>
+    <p class="array-text">Mảng: <strong id="array-display"></strong></p>
+    <div id="sum-result"></div>
+  </div>
+
+  <script>
+    const numbers =;
+
+    // Tính tổng bằng vòng lặp for
+    let total = 0;
+    for (let i = 0; i < numbers.length; i++) {
+      total += numbers[i];
+    }
+
+    // Hiển thị ra màn hình
+    document.querySelector("#array-display").textContent = `[${numbers.join(", ")}]`;
+    document.querySelector("#sum-result").textContent = `Tổng = ${total}`;
+  </script>
+</body>
+</html>

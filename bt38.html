@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài tập 38 - Trang Chủ Tổng Hợp Bài Tập</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.85rem;
+    }
+
+    .student-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      background-color: rgba(255, 255, 255, 0.14);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      margin-top: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .top-nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.75rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-menu {
+      max-width: 1040px;
+      margin: 0 auto;
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .nav-menu a {
+      display: inline-block;
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: all 0.15s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.highlight {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .group-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .group-card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      color: #1d4ed8;
+      border-bottom: 2px solid #eff6ff;
+      padding-bottom: 0.5rem;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .task-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: #0f172a;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .task-list a:hover {
+      transform: translateX(4px);
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>BÀI TẬP THỰC HÀNH LẬP TRÌNH WEB</h1>
+    <div class="student-badge">
+      <span><strong>Họ và tên:</strong> Cao Thị Quỳnh Hương</span>
+      <span><strong>Mã sinh viên:</strong> 241A010219</span>
+    </div>
+  </header>
+
+  <!-- Menu điều hướng nhanh -->
+  <nav class="top-nav" aria-label="Menu bài tập">
+ <ul class="nav-menu">
+    <li><a href="index.html" class="highlight">Bài 39: Movie Discovery App</a></li>
+    <li><a href="images/bt37.png" target="_blank">Bài tập 37</a></li>
+    <li><a href="#nhom-t">Nhóm T4 - T8</a></li>
+    <li><a href="#nhom-k">Nhóm K4 - K8</a></li>
+</ul>
+
+  </nav>
+
+  <main class="container">
+    <!-- Nhóm bài tập T4 - T8 -->
+    <section id="nhom-t" class="group-card">
+      <h2>Nhóm Bài Tập T4 – T8</h2>
+      <ul class="task-list">
+        <li>
+          <a href="T4.html" target="_blank">
+            <span>Bài tập T4: Chuyển đổi Dark Mode</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="T5.html" target="_blank">
+            <span>Bài tập T5: Đồng hồ đếm ngược</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="T6.html" target="_blank">
+            <span>Bài tập T6: Kiểm tra số chẵn/lẻ</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="T7.html" target="_blank">
+            <span>Bài tập T7: Tính tổng mảng</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="T8.html" target="_blank">
+            <span>Bài tập T8: Tạo bảng cửu chương</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Nhóm bài tập K4 - K8 -->
+    <section id="nhom-k" class="group-card">
+      <h2>Nhóm Bài Tập K4 – K8</h2>
+      <ul class="task-list">
+        <li>
+          <a href="K4.html" target="_blank">
+            <span>Bài tập K4: Phân Trang Danh Sách</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="K5.html" target="_blank">
+            <span>Bài tập K5: Kéo Thả (Drag and Drop)</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="K6.html" target="_blank">
+            <span>Bài tập K6: Xử Lý Sự Kiện Bàn Phím</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="K7.html" target="_blank">
+            <span>Bài tập K7: Hiệu Ứng Parallax Scrolling</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="K8.html" target="_blank">
+            <span>Bài tập K8: Tính Chỉ Số BMI và Phân Loại</span>
+            <span>Mở ↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

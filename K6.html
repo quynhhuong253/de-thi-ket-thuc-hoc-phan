@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Xử Lý Sự Kiện Bàn Phím</title>
+  <style>
+    #box {
+      width: 100px;
+      height: 100px;
+      background-color: tomato;
+      position: absolute;
+      top: 100px;
+      left: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="box"></div>
+
+  <script>
+    const box = document.getElementById("box");
+    let positionY = 100;
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowUp") {
+        positionY -= 10;
+      } 
+      else if (event.key === "ArrowDown") {
+        positionY += 10;
+      }
+
+      box.style.top = positionY + "px";
+    });
+  </script>
+
+</body>
+</html>

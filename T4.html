@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyển đổi Dark Mode</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #1f2937;
+      --btn-bg: #2563eb;
+      --btn-text: #ffffff;
+    }
+
+    body.dark {
+      --bg-color: #111827;
+      --text-color: #f9fafb;
+      --btn-bg: #f59e0b;
+      --btn-text: #111827;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    button {
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Chế độ hiển thị</h1>
+    <p>Nhấn nút bên dưới để chuyển đổi giữa giao diện sáng và tối.</p>
+    <button id="theme-toggle" type="button">Bật Dark Mode</button>
+  </main>
+
+  <script>
+    const toggleBtn = document.querySelector("#theme-toggle");
+
+    toggleBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      toggleBtn.textContent = isDark ? "Bật Light Mode" : "Bật Dark Mode";
+    });
+  </script>
+</body>
+</html>

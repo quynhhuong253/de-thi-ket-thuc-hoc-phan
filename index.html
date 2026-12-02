@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Discovery App - Mã Đề EG04</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <span class="brand-icon">🎬</span>
+        <div>
+          <h1>Movie Discovery</h1>
+          <p class="subtitle">Khám phá kho phim chọn lọc • Mã đề EG04</p>
+        </div>
+      </div>
+
+          <div class="header-actions">
+        <a href="bt38.html" class="nav-link">Trang chủ BT38</a>
+        <a href="images/bt37.png" target="_blank" class="nav-link">Bài tập 37</a>
+
+        <!-- Toggle Switch Light / Dark Mode -->
+        <label class="theme-switch" for="themeToggle" title="Chuyển đổi Sáng / Tối">
+
+          <input type="checkbox" id="themeToggle" />
+          <span class="slider">
+            <span class="icon-sun">☀️</span>
+            <span class="icon-moon">🌙</span>
+          </span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bố cục chính 2 cột bằng CSS Grid -->
+  <div class="app-layout">
+    <!-- Sidebar bên trái -->
+    <aside class="sidebar">
+      <div class="filter-group">
+        <label for="searchInput" class="filter-title">Tìm kiếm phim</label>
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Nhập tên phim (ví dụ: T...)"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-btn" title="Xóa từ khóa">✕</button>
+        </div>
+        <small class="hint-text">Tự động lọc sau 400ms ngừng gõ (Debounce)</small>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-header">
+          <span class="filter-title">Thể loại phim</span>
+          <button type="button" id="resetFilterBtn" class="reset-link">Đặt lại</button>
+        </div>
+        <!-- Danh sách checkbox thể loại sẽ được JS tự động tạo -->
+        <div id="genreFilters" class="genre-list"></div>
+      </div>
+    </aside>
+
+    <!-- Khu vực hiển thị chính bên phải -->
+    <main class="main-content">
+      <div class="content-toolbar">
+        <h2 id="resultCount">Đang hiển thị 0 bộ phim</h2>
+        <span id="activeFilterSummary" class="filter-badge">Tất cả thể loại</span>
+      </div>
+
+      <section id="movieGrid" class="movie-grid" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Modal chi tiết phim -->
+  <div id="movieModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Đóng cửa sổ">✕</button>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

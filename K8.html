@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính BMI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Tính Chỉ Số BMI</h2>
+
+    <label>Cân nặng (kg):</label>
+    <input type="number" id="weight" step="0.1">
+
+    <br>
+
+    <label>Chiều cao (m):</label>
+    <input type="number" id="height" step="0.01">
+
+    <br>
+
+    <button onclick="calculateBMI()">
+        Tính BMI
+    </button>
+
+    <div id="result"></div>
+
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(
+                document.getElementById("weight").value
+            );
+
+            const height = parseFloat(
+                document.getElementById("height").value
+            );
+
+            if (!weight || !height) {
+                document.getElementById("result").innerHTML =
+                    "Vui lòng nhập đầy đủ thông tin!";
+                return;
+            }
+
+            const bmi = weight / (height * height);
+
+            let category = "";
+
+            if (bmi < 18.5) {
+                category = "Thiếu cân";
+            } else if (bmi < 25) {
+                category = "Bình thường";
+            } else {
+                category = "Thừa cân";
+            }
+
+            document.getElementById("result").innerHTML =
+                `BMI = ${bmi.toFixed(2)}<br>Phân loại: ${category}`;
+        }
+    </script>
+
+</body>
+</html>

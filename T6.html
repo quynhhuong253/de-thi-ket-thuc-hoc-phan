@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiểm tra số chẵn/lẻ</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      background-color: #f3f4f6;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 300px;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    #result {
+      margin-top: 1.25rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      min-height: 1.5em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Kiểm tra Chẵn / Lẻ</h2>
+    <input type="number" id="number-input" placeholder="Nhập một số nguyên..." />
+    <button id="check-btn" type="button">Kiểm tra</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const numberInput = document.querySelector("#number-input");
+    const checkBtn = document.querySelector("#check-btn");
+    const resultText = document.querySelector("#result");
+
+    checkBtn.addEventListener("click", () => {
+      const rawValue = numberInput.value.trim();
+
+      if (rawValue === "") {
+        resultText.textContent = "Vui lòng nhập một số!";
+        resultText.style.color = "#dc2626";
+        return;
+      }
+
+      const num = Number(rawValue);
+
+      if (!Number.isInteger(num)) {
+        resultText.textContent = "Vui lòng nhập số nguyên!";
+        resultText.style.color = "#dc2626";
+        return;
+      }
+
+      if (num % 2 === 0) {
+        resultText.textContent = "Số chẵn";
+        resultText.style.color = "#16a34a";
+      } else {
+        resultText.textContent = "Số lẻ";
+        resultText.style.color = "#2563eb";
+      }
+    });
+  </script>
+</body>
+</html>
